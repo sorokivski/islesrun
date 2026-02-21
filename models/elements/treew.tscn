@@ -1,0 +1,88 @@
+[gd_scene load_steps=8 format=3 uid="uid://dj0ygfn3nxroq"]
+
+[ext_resource type="PackedScene" uid="uid://diu35qn51n264" path="res://models/elements/treew.glb" id="1_oflps"]
+[ext_resource type="Script" uid="uid://5522jtqys0tg" path="res://treew.gd" id="2_0qwfe"]
+[ext_resource type="PackedScene" uid="uid://crg430k2mlh7v" path="res://demo/pickable/gem_pink.tscn" id="3_blp25"]
+[ext_resource type="PackedScene" uid="uid://2wf6bjsyl7ja" path="res://demo/pickable/apple.tscn" id="4_0qwfe"]
+[ext_resource type="AudioStream" uid="uid://cbqbhep7b8v5t" path="res://assets/audio/apple_fall.mp3" id="6_blp25"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oflps"]
+radius = 58.233887
+height = 208.85869
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oflps"]
+size = Vector3(428.8015, 338.16943, 166.57446)
+
+[node name="treew" instance=ExtResource("1_oflps")]
+transform = Transform3D(0.98134685, 0.17300382, 0.08383426, 0.09894554, -0.08064219, -0.99181986, -0.16482803, 0.98161435, -0.09625591, 0, 0, 0)
+script = ExtResource("2_0qwfe")
+gem_scene = ExtResource("3_blp25")
+apple_scene = ExtResource("4_0qwfe")
+
+[node name="Tree" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 0, 0)
+
+[node name="MagicTree" parent="Tree" index="0"]
+transform = Transform3D(1.0000001, 1.4901161e-08, 3.7252903e-09, 5.5879354e-09, -3.6507845e-07, -1, 0, 0.9999999, -3.501773e-07, 0, 0, 0)
+
+[node name="Object_10" parent="Tree/MagicTree/Object_2/RootNode/Armature" index="0"]
+transform = Transform3D(0.9990831, 0.033419207, -0.026779521, 0.021301294, 0.15468046, 0.9877355, 0.037151553, -0.9873992, 0.15382652, 0.025724882, -0.015022693, -0.15320143)
+
+[node name="Skeleton3D" parent="Tree/MagicTree/Object_2/RootNode/Armature/Object_10" index="1"]
+bones/1/position = Vector3(0.09372441, -0.35277015, 0.5867075)
+bones/1/rotation = Quaternion(0.5051414, -1.2793868e-08, -1.3396596e-08, 0.8630367)
+bones/2/rotation = Quaternion(0.044352774, -0.022491625, -0.15782942, 0.98621345)
+bones/3/rotation = Quaternion(0.29055196, -0.18503183, 0.6267431, 0.69895357)
+bones/4/position = Vector3(1.1920929e-07, 0.5599489, -5.9604645e-08)
+bones/4/rotation = Quaternion(2.2351738e-08, -7.4505797e-09, -9.4063566e-08, 1)
+bones/5/rotation = Quaternion(0.17314056, 0.30653, -0.49494284, 0.79441386)
+bones/6/position = Vector3(8.34465e-07, 0.92764986, 1.4901161e-07)
+bones/6/rotation = Quaternion(7.8231096e-08, -6.7055225e-08, -1.7229468e-07, 1)
+
+[node name="GEM_LP" parent="Tree/MagicTree/Object_2/RootNode" index="1"]
+transform = Transform3D(98.28576, -18.37445, 1.5139198, -2.0841455, -2.914198, 99.9358, -18.318539, -98.2542, -3.2471905, 0, 0, 0)
+
+[node name="GEM_LP_GEM_LP_0" parent="Tree/MagicTree/Object_2/RootNode/GEM_LP" index="0"]
+transform = Transform3D(0.961956, 0.0882425, 0.2585612, -0.25761598, -0.022135124, 0.9659938, 0.09096501, -0.9958532, 0.0014396906, 0, 0, 0)
+
+[node name="KAMIEN_LP_KAMIEN_LP_0" parent="Tree/MagicTree/Object_2/RootNode/KAMIEN_LP" index="0"]
+transform = Transform3D(0.9953331, 0.071424514, 0.064886995, -0.054447357, -0.1394791, 0.988727, 0.07966985, -0.98764575, -0.13493934, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(0.9706773, -0.116202414, 0.21043393, 0.21808155, 0.057429418, -0.97422516, 0.10112485, 0.9915559, 0.08108665, 14.530815, -14.500303, -110.61349)
+shape = SubResource("CapsuleShape3D_oflps")
+
+[node name="GrowthTimer" type="Timer" parent="." index="3"]
+
+[node name="TreeArea3D" type="Area3D" parent="." index="4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TreeArea3D" index="0"]
+transform = Transform3D(1, -4.0233135e-07, 2.7380884e-07, 4.3213367e-07, 0.99999994, -6.183982e-07, -2.6263297e-07, 6.4074993e-07, 1.0000001, -17.835724, -38.48115, -153.0029)
+shape = SubResource("BoxShape3D_oflps")
+
+[node name="CrownSpawn" type="Node3D" parent="." index="5"]
+
+[node name="Point1" type="Marker3D" parent="CrownSpawn" index="0"]
+transform = Transform3D(1.0000006, 7.4505806e-08, 4.4703484e-08, 1.937151e-07, 0.9999996, 1.1175871e-07, -5.401671e-08, 2.0116568e-07, 1.0000005, 82.15612, 91.91767, -199.78065)
+
+[node name="Point2" type="Marker3D" parent="CrownSpawn" index="1"]
+transform = Transform3D(1.0000001, 1.1920929e-07, 1.2665987e-07, 3.7252903e-07, 0.9999994, 1.7136335e-07, -6.891787e-08, 3.427267e-07, 1, -86.497055, -36.619877, -218.47607)
+
+[node name="GroundSpawn" type="Node3D" parent="." index="6"]
+
+[node name="Point1" type="Marker3D" parent="GroundSpawn" index="0"]
+transform = Transform3D(1.0000001, 2.2351742e-07, 1.7695129e-07, 4.172325e-07, 0.9999993, 1.937151e-07, -7.264316e-08, 4.7683716e-07, 1, -58.68489, 197.47957, -179.86089)
+
+[node name="Point2" type="Marker3D" parent="GroundSpawn" index="1"]
+transform = Transform3D(1.0000001, 1.0430813e-07, 7.8231096e-08, 2.682209e-07, 0.9999994, 1.4901161e-07, -6.519258e-08, 2.30968e-07, 1, 180.00204, -206.24088, -112.51924)
+
+[node name="appleAudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="7"]
+stream = ExtResource("6_blp25")
+volume_db = 10.0
+bus = &"SFX"
+
+[connection signal="timeout" from="GrowthTimer" to="." method="_on_growth_timer_timeout"]
+[connection signal="body_entered" from="TreeArea3D" to="." method="_on_tree_area_3d_body_entered"]
+[connection signal="body_exited" from="TreeArea3D" to="." method="_on_tree_area_3d_body_exited"]

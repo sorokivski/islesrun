@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://c2kofwrjil86p"]
+
+[ext_resource type="Script" uid="uid://beby6jx8oa8j" path="res://demo/systems/interaction/collectible.gd" id="1_rciqx"]
+[ext_resource type="PackedScene" uid="uid://bcant1jf3ssg3" path="res://demo/systems/interaction/Interactable.tscn" id="2_bwxj5"]
+
+[node name="Collectible" type="Node3D"]
+script = ExtResource("1_rciqx")
+
+[node name="Interactable" parent="." instance=ExtResource("2_bwxj5")]
+
+[connection signal="focused" from="Interactable" to="." method="_on_interactable_focused"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+[connection signal="unfocused" from="Interactable" to="." method="_on_interactable_unfocused"]
+
+[editable path="Interactable"]

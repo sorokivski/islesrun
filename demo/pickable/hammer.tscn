@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://bgqmewfwldwtw"]
+
+[ext_resource type="PackedScene" uid="uid://cxn34wnil4rm3" path="res://demo/pickable/molten_hammer.glb" id="1_7c2se"]
+[ext_resource type="Script" uid="uid://ces5mib32an44" path="res://hammer.gd" id="2_idf62"]
+[ext_resource type="PackedScene" uid="uid://bcant1jf3ssg3" path="res://demo/systems/interaction/Interactable.tscn" id="3_oe8vp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2jt4u"]
+size = Vector3(2.745819, 1, 1.1824646)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_l1f8h"]
+radius = 0.31298828
+height = 3.2478027
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ero54"]
+size = Vector3(3.8094482, 1.8858111, 4.81958)
+
+[node name="Hammer" instance=ExtResource("1_7c2se")]
+script = ExtResource("2_idf62")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16825867, 0, -1.4478607)
+shape = SubResource("BoxShape3D_2jt4u")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" index="1"]
+transform = Transform3D(1, 0, 0, 0, 0.016213378, 0.9998686, 0, -0.9998686, 0.016213378, 0, -0.05996935, 0.6238194)
+shape = SubResource("CapsuleShape3D_l1f8h")
+
+[node name="Interactable" parent="." index="2" instance=ExtResource("3_oe8vp")]
+
+[node name="CollisionShape3D" parent="Interactable" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0753057, 0.25774354, 0.23179854)
+shape = SubResource("BoxShape3D_ero54")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27034616, -0.62890726)
+light_color = Color(1.0086511, 0.5321946, 0.40290046, 1)
+omni_range = 1.9321637
+omni_attenuation = 0.985
+
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+
+[editable path="Interactable"]

@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://btvyvn3gkhc7i"]
+
+[ext_resource type="PackedScene" uid="uid://boq0wnonvmj5e" path="res://demo/pickable/metal_scrap_building_beam.glb" id="1_6t7he"]
+[ext_resource type="Script" uid="uid://cmvpl14lsrctb" path="res://metal_plank.gd" id="2_xytf8"]
+[ext_resource type="PackedScene" uid="uid://bcant1jf3ssg3" path="res://demo/systems/interaction/Interactable.tscn" id="3_2y0tt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6t7he"]
+size = Vector3(14.607379, 1.2126565, 1.2936997)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f2h0g"]
+size = Vector3(13.556886, 0.58141994, 0.6204118)
+
+[node name="MetalPlank" instance=ExtResource("1_6t7he")]
+script = ExtResource("2_xytf8")
+
+[node name="Object_2" parent="Sketchfab_model/46da26901d544095ac3f25b8c53be898_obj_cleaner_materialmerger_gles" index="0"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="Interactable" parent="." index="1" instance=ExtResource("3_2y0tt")]
+
+[node name="CollisionShape3D" parent="Interactable" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13049269, -0.39822435, -0.107329845)
+shape = SubResource("BoxShape3D_6t7he")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20338964, -0.22558069, 0.014404625)
+shape = SubResource("BoxShape3D_f2h0g")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="3"]
+light_energy = 0.448
+
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+
+[editable path="Interactable"]

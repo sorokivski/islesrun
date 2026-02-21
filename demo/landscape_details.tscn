@@ -1,0 +1,272 @@
+[gd_scene load_steps=49 format=3 uid="uid://cdkf760e5ouaw"]
+
+[ext_resource type="Script" uid="uid://dgnvrqr6iuova" path="res://addons/proton_scatter/src/scatter.gd" id="1_1s4dn"]
+[ext_resource type="Script" uid="uid://d63bnecst1mq" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="2_34uqs"]
+[ext_resource type="Script" uid="uid://doygmbau7rh2f" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="3_oc7us"]
+[ext_resource type="Script" uid="uid://dcas0yiq22sup" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="4_1nam2"]
+[ext_resource type="Script" uid="uid://diegf060f3gag" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="5_r6hxo"]
+[ext_resource type="Script" uid="uid://bdsj4x7ipow27" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="6_spky3"]
+[ext_resource type="Script" uid="uid://b1ysgyx3q00of" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="7_u2m3j"]
+[ext_resource type="Script" uid="uid://bgl15teqlo54x" path="res://addons/proton_scatter/src/modifiers/project_on_terrain3d.gd" id="8_6kh1b"]
+[ext_resource type="Script" uid="uid://cuudyv8wcxeyx" path="res://addons/proton_scatter/src/modifiers/offset_scale.gd" id="9_0qsxc"]
+[ext_resource type="Script" uid="uid://b0uavhy5cx1s2" path="res://addons/proton_scatter/src/modifiers/remove_random.gd" id="10_pxubk"]
+[ext_resource type="Script" uid="uid://bm5p6bpataf0r" path="res://addons/proton_scatter/src/scatter_item.gd" id="11_ny0gj"]
+[ext_resource type="Script" uid="uid://c6mgm8y1asd8l" path="res://addons/proton_scatter/src/scatter_shape.gd" id="12_yxxfc"]
+[ext_resource type="Script" uid="uid://b1cb8siitfbyw" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="13_ainw4"]
+[ext_resource type="Script" uid="uid://cr2ol3b82o4nw" path="res://addons/proton_scatter/src/modifiers/offset_rotation.gd" id="14_6spge"]
+
+[sub_resource type="Resource" id="Resource_hg53v"]
+script = ExtResource("4_1nam2")
+amount = 750
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_x6vs8"]
+script = ExtResource("5_r6hxo")
+position = Vector3(0.2, 2, 0.15)
+rotation = Vector3(10, 10, 20)
+scale = Vector3(0, 0.5, 0)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_0rkuf"]
+script = ExtResource("6_spky3")
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_x286x"]
+script = ExtResource("7_u2m3j")
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+
+[sub_resource type="Resource" id="Resource_kuda7"]
+script = ExtResource("8_6kh1b")
+terrain_node = NodePath("../../NavigationRegion3D/Terrain3D")
+max_slope = 30.0
+
+[sub_resource type="Resource" id="Resource_mm8nr"]
+script = ExtResource("9_0qsxc")
+scale = Vector3(5, 5, 10)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_p8k6k"]
+script = ExtResource("10_pxubk")
+
+[sub_resource type="Resource" id="Resource_do31r"]
+script = ExtResource("2_34uqs")
+stack = Array[ExtResource("3_oc7us")]([SubResource("Resource_hg53v"), SubResource("Resource_x6vs8"), SubResource("Resource_0rkuf"), SubResource("Resource_x286x"), SubResource("Resource_kuda7"), SubResource("Resource_mm8nr"), SubResource("Resource_p8k6k")])
+
+[sub_resource type="Resource" id="Resource_o5mvp"]
+script = ExtResource("13_ainw4")
+size = Vector3(774.8059, 1, 1830.0162)
+metadata/_custom_type_script = "uid://b1cb8siitfbyw"
+
+[sub_resource type="Resource" id="Resource_6bow8"]
+script = ExtResource("4_1nam2")
+amount = 300
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_pmv04"]
+script = ExtResource("5_r6hxo")
+position = Vector3(0.5, 0.3, 0.75)
+rotation = Vector3(0.03, 0.03, 0.03)
+scale = Vector3(0.1, 0.1, 0.1)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_vgdon"]
+script = ExtResource("6_spky3")
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_t1vv7"]
+script = ExtResource("7_u2m3j")
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+max_slope = 20.0
+collision_mask = 3
+
+[sub_resource type="Resource" id="Resource_2d4tj"]
+script = ExtResource("8_6kh1b")
+terrain_node = NodePath("../../NavigationRegion3D/Terrain3D")
+max_slope = 20.0
+
+[sub_resource type="Resource" id="Resource_tulum"]
+script = ExtResource("9_0qsxc")
+scale = Vector3(10, 10, 10)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_4o8ir"]
+script = ExtResource("2_34uqs")
+stack = Array[ExtResource("3_oc7us")]([SubResource("Resource_6bow8"), SubResource("Resource_pmv04"), SubResource("Resource_vgdon"), SubResource("Resource_t1vv7"), SubResource("Resource_2d4tj"), SubResource("Resource_tulum")])
+
+[sub_resource type="Resource" id="Resource_pwixt"]
+script = ExtResource("13_ainw4")
+size = Vector3(541.3606, 1, 2102.2266)
+metadata/_custom_type_script = "uid://b1cb8siitfbyw"
+
+[sub_resource type="Resource" id="Resource_wvc7t"]
+script = ExtResource("4_1nam2")
+amount = 5000
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_qnl1q"]
+script = ExtResource("5_r6hxo")
+position = Vector3(90, 150, 50)
+rotation = Vector3(50, 80, 30)
+scale = Vector3(-0.2, 0.5, -0.2)
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_weol7"]
+script = ExtResource("6_spky3")
+offset_step = 1.5
+consecutive_step_multiplier = 1.5
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_cpkmq"]
+script = ExtResource("7_u2m3j")
+ray_direction = Vector3(0, 0, 0)
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+enabled = false
+
+[sub_resource type="Resource" id="Resource_7puoq"]
+script = ExtResource("14_6spge")
+rotation = Vector3(100, 100, 100)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_phyys"]
+script = ExtResource("8_6kh1b")
+terrain_node = NodePath("../../NavigationRegion3D/Terrain3D")
+max_slope = 5.0
+
+[sub_resource type="Resource" id="Resource_rccw7"]
+script = ExtResource("10_pxubk")
+probability = 60.0
+
+[sub_resource type="Resource" id="Resource_20hbw"]
+script = ExtResource("2_34uqs")
+stack = Array[ExtResource("3_oc7us")]([SubResource("Resource_wvc7t"), SubResource("Resource_qnl1q"), SubResource("Resource_weol7"), SubResource("Resource_cpkmq"), SubResource("Resource_7puoq"), SubResource("Resource_phyys"), SubResource("Resource_rccw7")])
+
+[sub_resource type="Resource" id="Resource_u3yfj"]
+script = ExtResource("13_ainw4")
+size = Vector3(500, 1, 1100)
+metadata/_custom_type_script = "uid://b1cb8siitfbyw"
+
+[sub_resource type="Resource" id="Resource_2yy18"]
+script = ExtResource("4_1nam2")
+amount = 750
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_66kss"]
+script = ExtResource("5_r6hxo")
+position = Vector3(50, 0.1, 20)
+rotation = Vector3(10, 50, 20)
+scale = Vector3(0.1, 0.1, 0.1)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_1iexj"]
+script = ExtResource("6_spky3")
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_h448j"]
+script = ExtResource("7_u2m3j")
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+
+[sub_resource type="Resource" id="Resource_1klad"]
+script = ExtResource("9_0qsxc")
+scale = Vector3(0.01, 0.01, 0.05)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_866fk"]
+script = ExtResource("8_6kh1b")
+terrain_node = NodePath("../../NavigationRegion3D/Terrain3D")
+
+[sub_resource type="Resource" id="Resource_dkq56"]
+script = ExtResource("2_34uqs")
+stack = Array[ExtResource("3_oc7us")]([SubResource("Resource_2yy18"), SubResource("Resource_66kss"), SubResource("Resource_1iexj"), SubResource("Resource_h448j"), SubResource("Resource_1klad"), SubResource("Resource_866fk")])
+
+[sub_resource type="Resource" id="Resource_vssxp"]
+script = ExtResource("13_ainw4")
+size = Vector3(129.9212, 0, 2106.4604)
+metadata/_custom_type_script = "uid://b1cb8siitfbyw"
+
+[node name="LandscapeDetails" type="Node3D"]
+
+[node name="Bushes" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 590.1469, 186.5744, -503.07422)
+script = ExtResource("1_1s4dn")
+modifier_stack = SubResource("Resource_do31r")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+metadata/_custom_type_script = "uid://dgnvrqr6iuova"
+
+[node name="ScatterItem" type="Node3D" parent="Bushes"]
+script = ExtResource("11_ny0gj")
+path = "uid://b8abs8me7ckgo"
+
+[node name="ScatterShape" type="Node3D" parent="Bushes"]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, -113.40234, 0, 29.730408)
+script = ExtResource("12_yxxfc")
+shape = SubResource("Resource_o5mvp")
+
+[node name="Trees" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 478.7861, 110.888794, 0)
+script = ExtResource("1_1s4dn")
+render_mode = 1
+modifier_stack = SubResource("Resource_4o8ir")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+metadata/_custom_type_script = "uid://dgnvrqr6iuova"
+
+[node name="ScatterItem" type="Node3D" parent="Trees"]
+script = ExtResource("11_ny0gj")
+path = "uid://caqxfqurbp3ku"
+
+[node name="ScatterShape" type="Node3D" parent="Trees"]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 96.0452, 0, -696.28613)
+script = ExtResource("12_yxxfc")
+shape = SubResource("Resource_pwixt")
+
+[node name="Rocks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 209.48709, 132.38074, 66.6221)
+script = ExtResource("1_1s4dn")
+modifier_stack = SubResource("Resource_20hbw")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+metadata/_custom_type_script = "uid://dgnvrqr6iuova"
+
+[node name="ScatterItem" type="Node3D" parent="Rocks"]
+script = ExtResource("11_ny0gj")
+path = "uid://8ay5rlrutcmx"
+
+[node name="ScatterShape" type="Node3D" parent="Rocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 600.54224, 0, 0)
+script = ExtResource("12_yxxfc")
+shape = SubResource("Resource_u3yfj")
+
+[node name="Mussels" type="Node3D" parent="."]
+script = ExtResource("1_1s4dn")
+modifier_stack = SubResource("Resource_dkq56")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+metadata/_custom_type_script = "uid://dgnvrqr6iuova"
+
+[node name="ScatterItem" type="Node3D" parent="Mussels"]
+script = ExtResource("11_ny0gj")
+path = "uid://b6khax8no2d24"
+
+[node name="ScatterShape" type="Node3D" parent="Mussels"]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, -60.001465, 0, -1158.4728)
+script = ExtResource("12_yxxfc")
+shape = SubResource("Resource_vssxp")

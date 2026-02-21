@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://2wf6bjsyl7ja"]
+
+[ext_resource type="PackedScene" uid="uid://c8a62pc3xqxl3" path="res://demo/pickable/apple.glb" id="1_6lltu"]
+[ext_resource type="Script" uid="uid://o36ijchpblv2" path="res://apple.gd" id="2_by1cv"]
+[ext_resource type="PackedScene" uid="uid://dlk68e6asaus1" path="res://demo/pickable/rotten_apple.tscn" id="3_42ka1"]
+[ext_resource type="PackedScene" uid="uid://bcant1jf3ssg3" path="res://demo/systems/interaction/Interactable.tscn" id="4_c3ahl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ufikw"]
+size = Vector3(15.992382, 14.910912, 18.447105)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ufikw"]
+radius = 44.711643
+
+[node name="Apple" instance=ExtResource("1_6lltu")]
+script = ExtResource("2_by1cv")
+rotten_scene = ExtResource("3_42ka1")
+rot_time = 5.0
+
+[node name="Sketchfab_model" parent="." index="0"]
+transform = Transform3D(0.4, 0, 0, 0, -1.7484556e-08, 0.4, 0, -0.4, -1.7484556e-08, 0, 0, 0)
+
+[node name="2508325900144ad4bdf9b8c80ff38272_fbx" parent="Sketchfab_model" index="0"]
+transform = Transform3D(0.01, 0, 0, 0, -4.3711387e-10, -0.01, 0, 0.01, -4.3711387e-10, 0, 0, 0)
+
+[node name="Interactable" parent="." index="1" instance=ExtResource("4_c3ahl")]
+
+[node name="CollisionShape3D" parent="Interactable" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6061566, 5.457039, -0.18425679)
+shape = SubResource("BoxShape3D_ufikw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 1.3162862, 4.1878004, -0.020378828)
+shape = SubResource("SphereShape3D_ufikw")
+
+[connection signal="focused" from="Interactable" to="." method="_on_interactable_focused"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+[connection signal="unfocused" from="Interactable" to="." method="_on_interactable_unfocused"]
+
+[editable path="Interactable"]

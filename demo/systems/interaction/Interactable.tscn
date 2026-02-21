@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bcant1jf3ssg3"]
+
+[ext_resource type="Script" uid="uid://bdln0p8rwefqi" path="res://demo/systems/interaction/interactable.gd" id="1_5bo1h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ksgh6"]
+size = Vector3(2.1409678, 1.033341, 1.0718033)
+
+[node name="Interactable" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_5bo1h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08393502, 0.25774354, 0.24241866)
+shape = SubResource("BoxShape3D_ksgh6")

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://b2o7lyylr1b5o"]
+
+[ext_resource type="Script" uid="uid://ohgsyp3emk0h" path="res://water/fft_waves/components/QuadTree3D.gd" id="1_ymamj"]
+
+[node name="QuadTree3D" type="Node3D"]
+script = ExtResource("1_ymamj")
+metadata/_custom_type_script = "uid://ohgsyp3emk0h"
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]

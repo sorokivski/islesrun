@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://crg430k2mlh7v"]
+
+[ext_resource type="PackedScene" uid="uid://doivayobsow75" path="res://demo/pickable/rose_quartz_gemstone_-_free_giveaway.glb" id="1_g1ff6"]
+[ext_resource type="Script" uid="uid://bx23u2yt6tj1s" path="res://gem_pink.gd" id="2_v8gne"]
+[ext_resource type="PackedScene" uid="uid://bcant1jf3ssg3" path="res://demo/systems/interaction/Interactable.tscn" id="3_iata3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t7yrt"]
+size = Vector3(14.175335, 14.253838, 21.985909)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g1ff6"]
+height = 0.58932495
+radius = 0.81347656
+
+[node name="GemPink" instance=ExtResource("1_g1ff6")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+script = ExtResource("2_v8gne")
+
+[node name="Interactable" parent="." index="1" instance=ExtResource("3_iata3")]
+
+[node name="CollisionShape3D" parent="Interactable" index="0"]
+shape = SubResource("BoxShape3D_t7yrt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.035091422, 0.9993841, 0, -0.9993841, 0.035091422, 0.08756444, -0.06057753, 0.01633209)
+shape = SubResource("CylinderShape3D_g1ff6")
+
+[connection signal="focused" from="Interactable" to="." method="_on_interactable_focused"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+[connection signal="unfocused" from="Interactable" to="." method="_on_interactable_unfocused"]
+
+[editable path="Interactable"]

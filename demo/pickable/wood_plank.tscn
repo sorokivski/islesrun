@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://dvyv0hhid4jjh"]
+
+[ext_resource type="PackedScene" uid="uid://bdsnrf6p47hhx" path="res://demo/pickable/wood_plank.glb" id="1_50wkm"]
+[ext_resource type="Script" uid="uid://b5fj4i0l5qk11" path="res://wood_plank.gd" id="2_r82sd"]
+[ext_resource type="PackedScene" uid="uid://bcant1jf3ssg3" path="res://demo/systems/interaction/Interactable.tscn" id="3_w2ovy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jc420"]
+size = Vector3(0.89690423, 0.40603638, 6.89343)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h5ujy"]
+size = Vector3(1.6219859, 0.7631116, 8.310957)
+
+[node name="WoodPlank" instance=ExtResource("1_50wkm")]
+script = ExtResource("2_r82sd")
+
+[node name="Object_2" parent="Sketchfab_model/81a7a385f2a34d6f9526ca5d5d712b5b_obj_cleaner_materialmerger_gles" index="0"]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5197169, 0.12431908, -0.15228772)
+shape = SubResource("BoxShape3D_jc420")
+
+[node name="Interactable" parent="." index="2" instance=ExtResource("3_w2ovy")]
+
+[node name="CollisionShape3D" parent="Interactable" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4554319, 0.13741207, 0.13673306)
+shape = SubResource("BoxShape3D_h5ujy")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8889155, 0.38101363, 0)
+light_color = Color(0.8784058, 0.8784058, 0.48287278, 1)
+light_energy = 1.11
+light_volumetric_fog_energy = 1.441
+
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+
+[editable path="Interactable"]

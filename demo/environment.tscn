@@ -1,0 +1,291 @@
+[gd_scene load_steps=31 format=3 uid="uid://dciphwne8sslm"]
+
+[ext_resource type="CompositorEffect" uid="uid://cs44hm3tfs7j" path="res://NewCloudsGD.tres" id="1_ouslq"]
+[ext_resource type="Script" uid="uid://b450bm6b1npjb" path="res://addons/tessarakkt.oceanfft/components/OceanEnvironment.gd" id="3_byios"]
+[ext_resource type="Script" uid="uid://cx3twtm5gessr" path="res://addons/tessarakkt.oceanfft/components/Ocean3D.gd" id="5_ouslq"]
+[ext_resource type="Shader" uid="uid://l0djy5rp7us3" path="res://addons/tessarakkt.oceanfft/shaders/SplashParticles.gdshader" id="6_ouslq"]
+[ext_resource type="PackedScene" uid="uid://b554xveqosfto" path="res://addons/tessarakkt.oceanfft/components/QuadTree3D.tscn" id="7_byios"]
+[ext_resource type="Texture2D" uid="uid://n8ghpdii3aqh" path="res://addons/tessarakkt.oceanfft/graphics/Splash.png" id="7_ih1dx"]
+[ext_resource type="Script" uid="uid://b7yfxnxoirkkh" path="res://demo/under_water_env_particles.gd" id="8_8r60y"]
+[ext_resource type="Texture2D" uid="uid://ca24wtahxaakd" path="res://demo/assets/textures/SurfaceImperfections010.png" id="8_byios"]
+[ext_resource type="Material" uid="uid://dy1iwmm5b777w" path="res://water/water_surface_material.tres" id="9_ouslq"]
+[ext_resource type="Texture2D" uid="uid://b4cb3vkqormjf" path="res://addons/tessarakkt.oceanfft/graphics/bubble_6_grayscale.png" id="11_afiqg"]
+[ext_resource type="Script" uid="uid://bxlm4e5qfb7uu" path="res://addons/SunshineClouds2/SunshineCloudEffector.gd" id="11_epeqd"]
+[ext_resource type="Script" uid="uid://djusduuxf0voj" path="res://addons/SunshineClouds2/SunshineCloudsDriver.gd" id="11_ih1dx"]
+
+[sub_resource type="Environment" id="Environment_byios"]
+ambient_light_energy = 1.69
+fog_enabled = true
+fog_mode = 1
+fog_density = 0.4
+volumetric_fog_density = 1.0
+volumetric_fog_detail_spread = 0.5
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_ouslq"]
+
+[sub_resource type="Compositor" id="Compositor_afiqg"]
+compositor_effects = Array[CompositorEffect]([ExtResource("1_ouslq")])
+
+[sub_resource type="Resource" id="Resource_afiqg"]
+script = ExtResource("5_ouslq")
+material = ExtResource("9_ouslq")
+simulation_frameskip = 1
+wind_direction_degrees = 9.73
+metadata/_custom_type_script = "uid://cx3twtm5gessr"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8r60y"]
+shader = ExtResource("6_ouslq")
+shader_parameter/normal_factor = 1.0
+shader_parameter/cascade_uv_scales = PackedFloat32Array(0, 0, 0)
+shader_parameter/uv_scale = 0.001953125
+shader_parameter/wind_uv_offset = Vector2(0, 0)
+shader_parameter/cascade_displacements = null
+shader_parameter/view_distance_max = 16000.0
+shader_parameter/camera_position_world = Vector3(0, 0, 0)
+shader_parameter/domain_warp_uv_scale = 6.25e-05
+shader_parameter/domain_warp_strength = 1500.0
+shader_parameter/splash_subparticles = 10
+shader_parameter/splash_jacobian_limit = -3.0
+shader_parameter/splash_coverage = 1.0
+shader_parameter/sea_level = 0.0
+shader_parameter/lifetime_randomness = 0.25
+shader_parameter/emission_box_extents = Vector3(500, 0, 500)
+shader_parameter/direction = Vector3(1, 1, 0)
+shader_parameter/spread = 45.0
+shader_parameter/gravity = Vector3(20, -9.8, 0)
+shader_parameter/initial_linear_velocity_min = 25.0
+shader_parameter/initial_linear_velocity_max = 35.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_byios"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ih1dx")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_otkdt"]
+material = SubResource("StandardMaterial3D_byios")
+size = Vector2(15, 15)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ouslq"]
+shader = ExtResource("6_ouslq")
+shader_parameter/normal_factor = 1.0
+shader_parameter/cascade_uv_scales = PackedFloat32Array(0, 0, 0)
+shader_parameter/uv_scale = 0.001953125
+shader_parameter/wind_uv_offset = Vector2(0, 0)
+shader_parameter/cascade_displacements = null
+shader_parameter/view_distance_max = 16000.0
+shader_parameter/camera_position_world = Vector3(0, 0, 0)
+shader_parameter/domain_warp_uv_scale = 6.25e-05
+shader_parameter/domain_warp_strength = 1500.0
+shader_parameter/splash_subparticles = 10
+shader_parameter/splash_jacobian_limit = -3.0
+shader_parameter/splash_coverage = 1.0
+shader_parameter/sea_level = 0.0
+shader_parameter/lifetime_randomness = 0.25
+shader_parameter/emission_box_extents = Vector3(500, 0, 500)
+shader_parameter/direction = Vector3(1, 1, 0)
+shader_parameter/spread = 45.0
+shader_parameter/gravity = Vector3(20, -9.8, 0)
+shader_parameter/initial_linear_velocity_min = 20.0
+shader_parameter/initial_linear_velocity_max = 30.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ih1dx"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ih1dx")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_afiqg"]
+material = SubResource("StandardMaterial3D_ih1dx")
+size = Vector2(15, 15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_otkdt"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.5176471, 0.7294118, 1, 1)
+albedo_texture = ExtResource("11_afiqg")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ouslq"]
+lifetime_randomness = 0.3
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = -148.59999
+angle_max = 1.0728835e-05
+inherit_velocity_ratio = -0.175
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 96.079994
+angular_velocity_min = -143.49
+angular_velocity_max = 56.369984
+radial_velocity_min = 32.029976
+radial_velocity_max = 103.20998
+gravity = Vector3(0, 2, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ih1dx"]
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_afiqg"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.14894865, 0.4285499, 0.55961293, 0.85882354)
+albedo_texture = ExtResource("7_ih1dx")
+metallic = 1.0
+metallic_specular = 0.82
+metallic_texture_channel = 3
+emission_energy_multiplier = 0.0
+backlight_texture = ExtResource("8_byios")
+refraction_scale = 0.09
+distance_fade_min_distance = 1.0
+distance_fade_max_distance = 20.0
+
+[sub_resource type="Gradient" id="Gradient_epeqd"]
+offsets = PackedFloat32Array(0.059907835, 0.34101382, 0.7373272, 0.953917)
+colors = PackedColorArray(0.2, 0.92156863, 1, 0.18039216, 0.22518954, 0.3812968, 0.57872653, 1, 0.20392157, 0.5764706, 0.69803923, 0.92156863, 1, 1, 1, 0.21176471)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7it3b"]
+gradient = SubResource("Gradient_epeqd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_itt2o"]
+angle_min = -720.0
+angle_max = 720.0
+gravity = Vector3(0, 1, 0)
+tangential_accel_min = -3.560002
+tangential_accel_max = 7.1199975
+scale_max = 459.06998
+scale_over_velocity_max = 231.31
+color = Color(0.09599499, 0.30798078, 0.5451175, 1)
+color_ramp = SubResource("GradientTexture1D_7it3b")
+anim_speed_min = 2.26
+anim_speed_max = 5.6099997
+anim_offset_max = 0.0824
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4gwoi"]
+
+[node name="OceanEnvironment" type="WorldEnvironment" node_paths=PackedStringArray("sun_light", "sky_light", "splash_particles", "splash_sub_particles", "underwater_particles", "underwater_env_particles", "dive_particles")]
+environment = SubResource("Environment_byios")
+camera_attributes = SubResource("CameraAttributesPractical_ouslq")
+compositor = SubResource("Compositor_afiqg")
+script = ExtResource("3_byios")
+ocean = SubResource("Resource_afiqg")
+sun_light = NodePath("DirectionalLight3D_Sun")
+sky_light = NodePath("DirectionalLight3D2_Sky")
+splash_particles = NodePath("SplashParticles")
+splash_sub_particles = NodePath("SplashParticles/SplashSubParticles")
+underwater_particles = NodePath("UnderwaterParticles3D")
+underwater_env_particles = NodePath("UnderWaterEnvParticles")
+dive_particles = NodePath("UnderwaterParticles3D")
+metadata/_custom_type_script = "uid://b450bm6b1npjb"
+
+[node name="SplashParticles" type="GPUParticles3D" parent="."]
+amount = 1000
+sub_emitter = NodePath("SplashSubParticles")
+lifetime = 3.0
+process_material = SubResource("ShaderMaterial_8r60y")
+draw_pass_1 = SubResource("QuadMesh_otkdt")
+
+[node name="SplashSubParticles" type="GPUParticles3D" parent="SplashParticles"]
+emitting = false
+amount = 5000
+lifetime = 3.0
+process_material = SubResource("ShaderMaterial_ouslq")
+draw_pass_1 = SubResource("QuadMesh_afiqg")
+
+[node name="DirectionalLight3D_Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8480481, 0.22395356, -0.48026994, 0, 0.90630776, 0.42261827, 0.52991927, -0.3584006, 0.76859254, 0, 2.5, 0)
+light_color = Color(1.9165213, 1.9388734, 1.9516107, 1)
+light_energy = 0.5
+
+[node name="DirectionalLight3D2_Sky" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -2, 0)
+visible = false
+light_color = Color(0.055642217, 0.18261158, 0.20366505, 1)
+light_energy = 8.921
+
+[node name="QuadTree3D" parent="." instance=ExtResource("7_byios")]
+lod_level = 7
+quad_size = 10000.0
+ranges = Array[float]([256.0, 512.0, 1024.0, 2048.0, 4096.0, 8192.0, 16384.0, 32748.0])
+material = ExtResource("9_ouslq")
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37389755, 0)
+max_distance = 1000.0
+size = Vector3(2000, 2000, 2000)
+ambient_mode = 0
+
+[node name="UnderwaterParticles3D" type="GPUParticles3D" parent="."]
+transform = Transform3D(2.5740848, 0, 0, 0, 1.7302554, 0, 0, 0, 1.7050416, 0, -0.66466963, 0)
+material_override = SubResource("StandardMaterial3D_otkdt")
+amount = 2000
+speed_scale = 0.02
+randomness = 0.28
+draw_order = 1
+process_material = SubResource("ParticleProcessMaterial_ouslq")
+draw_pass_1 = SubResource("QuadMesh_ih1dx")
+
+[node name="UnderWaterEnvParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1.6973076, 0, 0, 0, 4.348258, 0, 0, 0, 2.2323775, 0, 3.2327785, 0)
+material_override = SubResource("StandardMaterial3D_afiqg")
+amount = 4
+local_coords = true
+draw_order = 1
+process_material = SubResource("ParticleProcessMaterial_itt2o")
+draw_pass_1 = SubResource("PlaneMesh_4gwoi")
+script = ExtResource("8_8r60y")
+particle_count = 324
+
+[node name="Sky" type="Node3D" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Sky"]
+transform = Transform3D(-0.866025, -0.27507216, 0.4175342, 1.4901161e-08, 0.83506835, 0.55014545, -0.5, 0.47643942, -0.7231914, -8, 2, -2)
+shadow_enabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Sky"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10743.6, 6693.89, -43458.2)
+light_color = Color(0.76, 0.374933, 0.1824, 1)
+light_energy = 11.685
+omni_range = 20000.0
+
+[node name="SunshineCloudsEffector" type="Node3D" parent="Sky"]
+transform = Transform3D(0.24165103, 0, 0.97036314, 0, 1, 0, -0.97036314, 0, 0.24165103, 8262.199, 4970.841, -38297.613)
+script = ExtResource("11_epeqd")
+Radius = 20000.0
+Power = 2.0
+metadata/_custom_type_script = "uid://bxlm4e5qfb7uu"
+
+[node name="SunshineCloudsEffector2" type="Node3D" parent="Sky"]
+transform = Transform3D(0.241651, 0, 0.970363, 0, 1, 0, -0.970363, 0, 0.241651, 7401.0215, 4970.841, -38121.527)
+script = ExtResource("11_epeqd")
+Radius = 16000.0
+Power = -3.0
+metadata/_custom_type_script = "uid://bxlm4e5qfb7uu"
+
+[node name="Camera3D" type="Camera3D" parent="Sky"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 572.5508, 12376.3, -20899.64)
+visible = false
+far = 400000.0
+
+[node name="SunshineCloudsDriverGD" type="Node" parent="." node_paths=PackedStringArray("tracked_directional_lights", "tracked_point_lights")]
+script = ExtResource("11_ih1dx")
+update_continuously = true
+clouds_resource = ExtResource("1_ouslq")
+ambience_sample_environment = SubResource("Environment_byios")
+tracked_directional_lights = [NodePath("../DirectionalLight3D_Sun"), NodePath("../Sky/DirectionalLight3D")]
+tracked_directional_light_shadow_steps = Array[int]([12, 12])
+tracked_point_lights = [NodePath("../Sky/OmniLight3D")]
+wind_direction = Vector3(1.5, 0, 1)
+extra_large_structures_wind_speed = 200.0
+medium_structures_wind_speed = 60.0
+metadata/_custom_type_script = "uid://djusduuxf0voj"

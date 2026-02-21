@@ -1,0 +1,276 @@
+[gd_scene load_steps=11 format=3 uid="uid://cy6oppop3kpnw"]
+
+[ext_resource type="Script" uid="uid://dp8p4bqly27sw" path="res://demo/components/end_scene.gd" id="1_0ca44"]
+[ext_resource type="FontFile" uid="uid://ce5xfrcmp2w0h" path="res://demo/assets/fonts/Haunted.otf" id="2_iv6el"]
+[ext_resource type="Texture2D" uid="uid://bge51plfog2j2" path="res://assets/refresh.png" id="3_2oabi"]
+[ext_resource type="Texture2D" uid="uid://djpghfkwpb7dw" path="res://assets/close.png" id="4_a5bna"]
+[ext_resource type="FontFile" uid="uid://dwg6cyvuuvdg6" path="res://demo/assets/fonts/Mothers Holiday.otf" id="5_iv6el"]
+[ext_resource type="AudioStream" uid="uid://b4hjb6ukfewvj" path="res://assets/audio/end_scene_success.mp3" id="6_a5bna"]
+[ext_resource type="AudioStream" uid="uid://jlnluubrm6ft" path="res://assets/audio/end_scene_failed.mp3" id="7_t538g"]
+
+[sub_resource type="Animation" id="Animation_a5bna"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StatsLabel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("QuitContainer:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RestartContainer:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_2oabi"]
+resource_name = "end"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0.18202612, 0.29391757, 0.3269876, 0.972549)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StatsLabel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("QuitContainer:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RestartContainer:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t538g"]
+_data = {
+&"RESET": SubResource("Animation_a5bna"),
+&"end": SubResource("Animation_2oabi")
+}
+
+[node name="EndScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0ca44")
+
+[node name="RestartContainer" type="VBoxContainer" parent="."]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.344
+anchor_top = 0.76900005
+anchor_right = 0.499
+anchor_bottom = 1.0
+offset_left = 47.711945
+offset_top = -0.31204224
+offset_right = 389.15198
+offset_bottom = 657.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.14419413, 0.14444755)
+
+[node name="Label" type="Label" parent="RestartContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_iv6el")
+theme_override_font_sizes/font_size = 155
+text = "Restart
+"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="RestartContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("3_2oabi")
+flat = true
+icon_alignment = 1
+
+[node name="QuitContainer" type="VBoxContainer" parent="."]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.624
+anchor_top = 0.767
+anchor_right = 0.731
+anchor_bottom = 1.0
+offset_left = 0.15197754
+offset_top = -0.016021729
+offset_right = -0.11199951
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="QuitContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_iv6el")
+theme_override_font_sizes/font_size = 24
+text = "Quit
+"
+horizontal_alignment = 1
+
+[node name="QuitButton" type="Button" parent="QuitContainer"]
+layout_mode = 2
+icon = ExtResource("4_a5bna")
+flat = true
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.18400002
+offset_left = 505.0
+offset_top = 56.0
+offset_right = -511.0
+offset_bottom = -22.23201
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.81997955, 0.99114794, 0.62979245, 1)
+theme_override_fonts/font = ExtResource("5_iv6el")
+theme_override_font_sizes/font_size = 70
+text = "GAME OVER"
+
+[node name="StatsLabel" type="Label" parent="."]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.20300001
+anchor_right = 1.0
+anchor_bottom = 0.76400006
+offset_left = 92.0
+offset_top = 67.45599
+offset_right = -920.0
+offset_bottom = -194.07205
+theme_override_fonts/font = ExtResource("2_iv6el")
+theme_override_font_sizes/font_size = 35
+text = "Player stats
+=
+="
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_t538g")
+}
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0063384, 1)
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="congratsAudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_a5bna")
+volume_db = -5.0
+bus = &"Music"
+
+[node name="diedAudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_t538g")
+bus = &"Music"
+
+[connection signal="pressed" from="RestartContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="QuitContainer/QuitButton" to="." method="_on_quit_button_pressed"]

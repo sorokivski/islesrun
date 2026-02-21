@@ -1,0 +1,52 @@
+[gd_resource type="Terrain3DAssets" load_steps=11 format=3 uid="uid://dal3jhw6241qg"]
+
+[ext_resource type="PackedScene" uid="uid://bn5nf4esciwex" path="res://demo/assets/models/LODExample.tscn" id="1_4jrdu"]
+[ext_resource type="Texture2D" uid="uid://dnrqpkgoam14q" path="res://assets/rock_alb_ht.png" id="2_uyhyi"]
+[ext_resource type="Texture2D" uid="uid://dfl7lostl0mkw" path="res://assets/rock_nrm_rgh.png" id="3_xlng6"]
+[ext_resource type="Texture2D" uid="uid://sh6odhv2y8ck" path="res://assets/sand_alb_ht.png" id="4_3wxcx"]
+[ext_resource type="Texture2D" uid="uid://cl5ed84jma14p" path="res://assets/sand_nrm_rgh.png" id="5_g6711"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e6edf"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_cmr6o"]
+generated_type = 1
+height_offset = 0.5
+material_override = SubResource("StandardMaterial3D_e6edf")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_or12t"]
+name = "LODExample"
+id = 1
+scene_file = ExtResource("1_4jrdu")
+height_offset = 0.5
+last_lod = 3
+last_shadow_lod = 3
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_3mny6"]
+name = "rock_alb_ht"
+albedo_texture = ExtResource("2_uyhyi")
+normal_texture = ExtResource("3_xlng6")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_3veh0"]
+name = "sand_alb_ht"
+id = 1
+albedo_color = Color(0.9323753, 0.925016, 0.9159831, 1)
+albedo_texture = ExtResource("4_3wxcx")
+normal_texture = ExtResource("5_g6711")
+uv_scale = 0.019
+detiling_rotation = 0.257
+detiling_shift = 0.018
+
+[resource]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_cmr6o"), SubResource("Terrain3DMeshAsset_or12t")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_3mny6"), SubResource("Terrain3DTextureAsset_3veh0")])
