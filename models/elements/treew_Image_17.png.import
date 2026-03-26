@@ -8,9 +8,6 @@ metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "dde53993069961f4c5c9dd13dee66930"
-}
 
 [deps]
 

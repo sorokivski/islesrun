@@ -26,10 +26,11 @@ config/icon="uid://bseg6dl7440ik"
 Telemetry="*res://stats/telemetry.gd"
 Inventory="*res://demo/systems/interaction/inventory.gd"
 GameManager="*res://game_manager.gd"
+Talo="*res://addons/talo/talo_manager.gd"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/SunshineClouds2/plugin.cfg", "res://addons/ambientcg/plugin.cfg", "res://addons/proton_scatter/plugin.cfg", "res://addons/terrain_3d/plugin.cfg", "res://addons/tessarakkt.oceanfft/plugin.cfg")
+enabled=PackedStringArray("res://addons/SunshineClouds2/plugin.cfg", "res://addons/talo/plugin.cfg", "res://addons/terrain_3d/plugin.cfg", "res://addons/tessarakkt.oceanfft/plugin.cfg")
 
 [filesystem]
 
@@ -83,10 +84,27 @@ interact={
 ]
 }
 
+[memory]
+
+limits/message_queue/max_size_mb=64
+
+[navigation]
+
+3d/warnings/navmesh_edge_merge_errors=false
+3d/warnings/navmesh_cell_size_mismatch=false
+
+[network]
+
+limits/webrtc/max_channel_in_buffer_kb=128
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
+jolt_physics_3d/limits/temporary_memory_buffer_size=248
 
 [rendering]
 
+shader_compiler/shader_cache/strip_debug.release=false
+limits/global_shader_variables/buffer_size=1048576
+limits/cluster_builder/max_clustered_elements=1024.0
 occlusion_culling/use_occlusion_culling=true

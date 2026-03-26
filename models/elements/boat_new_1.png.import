@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ds22drk5682oi"
+uid="uid://kke2v4sis3i0"
 path.s3tc="res://.godot/imported/boat_new_1.png-6d1e8f7cde33b89a5fb3cdac15b8994f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "46f32b8f285d2f01ed58e0995554034f"
 }
 
 [deps]

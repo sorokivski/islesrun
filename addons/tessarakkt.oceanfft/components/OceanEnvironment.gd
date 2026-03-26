@@ -258,7 +258,6 @@ func handle_swim_constraints(delta: float) -> void:
 			is_tracking_swim = true
 			swim_timer = 0.0
 			swim_start_position = player.global_position
-			print("Started deep-water tracking")
 
 		# Continue tracking
 		swim_timer += delta
@@ -277,8 +276,6 @@ func handle_swim_constraints(delta: float) -> void:
 
 	else:
 		# Back over terrain → reset
-		if is_tracking_swim:
-			print("Returned to shallow water")
 		is_tracking_swim = false
 		swim_timer = 0.0
 

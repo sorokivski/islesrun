@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://bvxbuu6xorbit"]
 
-[ext_resource type="PackedScene" uid="uid://cxoy0w5nwga6c" path="res://models/PlayerGirl2.glb" id="1_27ju3"]
+[ext_resource type="PackedScene" uid="uid://cw155gfsgsayr" path="res://models/PLAYER.glb" id="1_27ju3"]
 
 [node name="PlayerGirl2" instance=ExtResource("1_27ju3")]
 

@@ -50,10 +50,15 @@ func _update_end_screen():
 
 
 func _on_quit_button_pressed() -> void:
-	print("Quit pressed")
 	GameManager.quit_game()
 
 
 func _on_restart_button_pressed() -> void:
-	print("restart pressed")
 	GameManager.restart_game()
+
+
+func _on_button_pressed() -> void:
+	var scene = load("res://addons/talo/samples/leaderboards/leaderboard.tscn").instantiate()
+	get_tree().current_scene.add_child(scene)
+	
+	await scene.load_leaderboard()

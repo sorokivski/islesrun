@@ -11,13 +11,12 @@ var items := {
 var required_for_boat := {
 	"wood": 10,
 	"hammer": 1,
-	"metal": 6
+	"metal": 7
 }
 
 func add_item(id: String, amount := 1):
 	if not items.has(id):
 		items[id] = 0
-	print(" added item : ", id)
 	items[id] += amount
 	Telemetry.player_stats[id] += 1
 	inventory_changed.emit()

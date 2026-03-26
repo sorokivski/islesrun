@@ -122,12 +122,13 @@ enum FFTResolution {
 
 ## Noise texture used to domain warp the displacement maps as they are applied
 ## to the surface.
-@export var domain_warp_texture:NoiseTexture2D:
+@export var domain_warp_texture: NoiseTexture2D:
 	set(new_domain_warp_texture):
-		material.set_shader_parameter("domain_warp_texture", new_domain_warp_texture)
 		domain_warp_texture = new_domain_warp_texture
-		await new_domain_warp_texture.changed
-		_domain_warp_image = new_domain_warp_texture.get_image()
+		material.set_shader_parameter("domain_warp_texture", new_domain_warp_texture)
+		if new_domain_warp_texture:
+			_domain_warp_image = new_domain_warp_texture.get_image()
+
 
 ## Controls how much distortion is applied to the displacement map domain warp
 @export_range(0.0, 5000.0) var domain_warp_strength := 1500.0:

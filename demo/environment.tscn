@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b554xveqosfto" path="res://addons/tessarakkt.oceanfft/components/QuadTree3D.tscn" id="7_byios"]
 [ext_resource type="Texture2D" uid="uid://n8ghpdii3aqh" path="res://addons/tessarakkt.oceanfft/graphics/Splash.png" id="7_ih1dx"]
 [ext_resource type="Script" uid="uid://b7yfxnxoirkkh" path="res://demo/under_water_env_particles.gd" id="8_8r60y"]
-[ext_resource type="Texture2D" uid="uid://ca24wtahxaakd" path="res://demo/assets/textures/SurfaceImperfections010.png" id="8_byios"]
+[ext_resource type="Texture2D" uid="uid://bngf0sfiwo08p" path="res://demo/assets/textures/SurfaceImperfections010.png" id="8_byios"]
 [ext_resource type="Material" uid="uid://dy1iwmm5b777w" path="res://water/water_surface_material.tres" id="9_ouslq"]
 [ext_resource type="Texture2D" uid="uid://b4cb3vkqormjf" path="res://addons/tessarakkt.oceanfft/graphics/bubble_6_grayscale.png" id="11_afiqg"]
 [ext_resource type="Script" uid="uid://bxlm4e5qfb7uu" path="res://addons/SunshineClouds2/SunshineCloudEffector.gd" id="11_epeqd"]
@@ -193,7 +193,10 @@ amount = 1000
 sub_emitter = NodePath("SplashSubParticles")
 lifetime = 3.0
 process_material = SubResource("ShaderMaterial_8r60y")
+draw_passes = 3
 draw_pass_1 = SubResource("QuadMesh_otkdt")
+draw_pass_2 = null
+draw_pass_3 = null
 
 [node name="SplashSubParticles" type="GPUParticles3D" parent="SplashParticles"]
 emitting = false

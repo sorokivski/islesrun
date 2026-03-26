@@ -165,7 +165,7 @@ func _physics_process(delta: float) -> void:
 			velocity.z = move_vec.y * speed
 			
 		WaterMode.FLOAT, WaterMode.SWIM:
-			var swim_speed := MOVE_SPEED * 0.33
+			var swim_speed := MOVE_SPEED * 0.5
 			velocity.x = move_vec.x * swim_speed
 			velocity.z = move_vec.y * swim_speed
 			
@@ -440,7 +440,6 @@ func _on_died():
 
 func die():
 	is_dead = true
-	print("R.I.P")
 
 	velocity = Vector3.ZERO
 	ground_collider.disabled = true

@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqmfkendas63y"
+uid="uid://bdb52svvhflbc"
 path.s3tc="res://.godot/imported/treew_Image_10.png-fe71903450ef141980b878202ce40143.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "e8d7e0ffab45a573863d3117feb8c393"
 }
 
 [deps]

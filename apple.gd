@@ -59,7 +59,6 @@ func turn_rotten():
 	
 	await tween.finished
 	tree_exited.emit()
-	
 	queue_free()
 
 

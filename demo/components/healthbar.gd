@@ -19,7 +19,6 @@ func _set_health(new_health):
 	if health < prev_health:
 		timer.start()
 	else:
-		print(health)
 		damage_bar.value = health
 	
 func init_health (_health):

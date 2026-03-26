@@ -18,7 +18,6 @@ func take_damage(amount: float):
 	health = max(0.0, health - dmg)
 	emit_signal("health_changed", health)
 	if health <= 0.0:
-		print("EMITTING DIED")
 		emit_signal("died")
 
 func heal(amount: float):

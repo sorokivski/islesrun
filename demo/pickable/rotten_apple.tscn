@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://dlk68e6asaus1"]
 
-[ext_resource type="PackedScene" uid="uid://cf5dtfgp1hq7m" path="res://demo/pickable/rotten_apple.glb" id="1_jbu6t"]
+[ext_resource type="PackedScene" uid="uid://c14op2ciyhgsm" path="res://demo/pickable/rotten_apple.glb" id="1_jbu6t"]
 [ext_resource type="Script" uid="uid://cq23ort73088l" path="res://rotten_apple.gd" id="2_lqsp8"]
 [ext_resource type="PackedScene" uid="uid://bcant1jf3ssg3" path="res://demo/systems/interaction/Interactable.tscn" id="3_8xsbs"]
 
@@ -12,6 +12,11 @@ radius = 1.1785886
 
 [node name="RottenApple" instance=ExtResource("1_jbu6t")]
 script = ExtResource("2_lqsp8")
+damage = null
+value = null
+affects_health = null
+auto_cleanup_time = null
+falling = null
 
 [node name="Interactable" parent="." index="1" instance=ExtResource("3_8xsbs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.550879, -0.34820175)

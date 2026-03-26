@@ -1,11 +1,11 @@
 [gd_resource type="ShaderMaterial" load_steps=12 format=3 uid="uid://dy1iwmm5b777w"]
 
 [ext_resource type="Shader" uid="uid://drdcyfjk4au1p" path="res://water/water_surface.gdshader" id="1_r02ha"]
-[ext_resource type="Texture2D" uid="uid://cv6u0ioidcv8t" path="res://water/water_texture.jpg" id="2_3k0nc"]
+[ext_resource type="Texture2D" uid="uid://b6d7usrbbly4b" path="res://water/water_texture.jpg" id="2_3k0nc"]
 [ext_resource type="Texture2D" uid="uid://dkmxek3u47kvk" path="res://assets/island_mask.png" id="3_efowa"]
-[ext_resource type="Texture2D" uid="uid://bf4nm6k5qwgwk" path="res://water/foam_albedo.png" id="3_p72i3"]
-[ext_resource type="Texture2D" uid="uid://cvte6ae7hxhbe" path="res://water/SeaWaves_N.jpg" id="5_p72i3"]
-[ext_resource type="Texture2D" uid="uid://bdehux7ykhcvb" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="6_ecajk"]
+[ext_resource type="Texture2D" uid="uid://cfxk2xaql0th2" path="res://water/foam_albedo.png" id="3_p72i3"]
+[ext_resource type="Texture2D" uid="uid://de4qce6okjbqt" path="res://water/SeaWaves_N.jpg" id="5_p72i3"]
+[ext_resource type="Texture2D" uid="uid://cyv5tuagleimi" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="6_ecajk"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_nywmb"]
 noise_type = 3

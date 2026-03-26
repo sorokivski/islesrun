@@ -114,7 +114,8 @@ func _safe_save(reason: String):
 	
 	session_saved = true
 	print("Saving session due to:", reason)
-	save_session()
+	if OS.is_debug_build():
+		save_session()
 
 
 func save_session():
@@ -139,4 +140,19 @@ func save_session():
 		}, "\t"))
 		file.close()
 
- 
+
+func send_telemetry_to_talo() -> void:
+	var stats = Telemetry.player_stats
+	if player_stats.total_playtime < 15:
+		return
+	await Talo.stats.track("deaths", stats.total_death)
+	await Talo.stats.track("distance", stats.total_distance)
+	await Talo.stats.track("rotten_apples", stats.gems_collected)
+	await Talo.stats.track("apples", stats.apples_collected)
+	await Talo.stats.track("wood", stats.wood)
+	await Talo.stats.track("metal", stats.metal)
+	await Talo.stats.track("hammer", stats.hammer)
+	await Talo.stats.track("watertime", stats.time_in_water)
+	await Talo.stats.track("jumps", stats.total_jumps)
+	await Talo.stats.track("gems", stats.gems_collected)
+	await Talo.stats.track("obj_interacted", stats.objects_interacted)
